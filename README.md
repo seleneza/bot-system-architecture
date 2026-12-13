@@ -1,12 +1,20 @@
 # Bot System Architecture
 
+![Fictional demonstration](screenshots/live-demo.png)
+
+## Live demonstration
+
+[Open the interactive demo](https://seleneza.github.io/bot-system-architecture/) · [All case studies](https://github.com/seleneza)
+
+Runs with fictional data; no live accounts or operational systems are connected.
+
 **From incoming market data to a reviewable decision pipeline, continuous monitoring and persisted state.**
 
 A technical case study of an existing Python bot I built iteratively. This repository presents the construction of the system: its workers, information flow, candidate selection, execution boundary, observation modules and recovery mechanisms. It does not present investment performance.
 
 [Architecture notes](docs/ARCHITECTURE.md) · [Source map](SOURCE_MAP.json) · [Interactive demo source](index.html)
 
-To explore the demo, download the repository and open **index.html** in your browser. It is self-contained and requires no account, API key or network connection. GitHub's file viewer shows source code rather than rendering the page.
+Use the live demo above, or download the repository and open **index.html** in your browser. It is self-contained and requires no account, API key or network connection. GitHub's file viewer shows source code rather than rendering the page.
 
 ## What this project demonstrates
 
