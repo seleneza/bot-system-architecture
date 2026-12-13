@@ -1,5 +1,11 @@
 # Bot System Architecture
 
+## Operational purpose and my role
+
+**Taking a complex automation project from information flow to monitored execution.**
+
+I built and refined a personal bot iteratively with AI assistance, coordinating data collection, filtering, ranking, revalidation, monitoring and recovery. This case demonstrates my ability to structure a complex special project and make its logic inspectable. Its relevance to business operations is the design approach; it is not presented as a deployed SME solution or evidence of trading profitability.
+
 ![Fictional demonstration](screenshots/english-overview.png)
 
 ## Live demonstration
