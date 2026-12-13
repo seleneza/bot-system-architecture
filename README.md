@@ -1,6 +1,6 @@
 # Bot System Architecture
 
-![Fictional demonstration](screenshots/live-demo.png)
+![Fictional demonstration](screenshots/english-overview.png)
 
 ## Live demonstration
 
