@@ -1,0 +1,12 @@
+{
+  "source_version": "bot_v7100.py",
+  "source_sha256": "b954ef61aeca7e3c9688930901bbe198c24724b0ef65c0187362cc5b30427327",
+  "excerpts": [
+    {
+      "function": "_atomic_write_json",
+      "line": 2533,
+      "sha256": "ace6d47eefc119b21b4be2372e3febe140fb44b6a6c9aad8476adb35fcd0fb87"
+    }
+  ],
+  "method": "Static AST inspection. Function counts include nested functions. No source bot was imported or executed."
+}

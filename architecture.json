@@ -1,0 +1,382 @@
+{
+  "selected": "bot_v7100.py",
+  "reviewed": 103,
+  "distinct": 88,
+  "features": [
+    "macro_loop",
+    "fast_loop",
+    "_revalidate_candidate",
+    "_atomic_write_json",
+    "observation_loop",
+    "save_observation_state",
+    "run_noscore_tests"
+  ],
+  "comparison": [
+    {
+      "version": "bot_v54_clean.py",
+      "lines": 887,
+      "functions": 28,
+      "features": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v65_FINAL.py",
+      "lines": 1304,
+      "functions": 32,
+      "features": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v707.py",
+      "lines": 4253,
+      "functions": 92,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v7082.py",
+      "lines": 6016,
+      "functions": 120,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v709.py",
+      "lines": 6478,
+      "functions": 129,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v71001.py",
+      "lines": 7620,
+      "functions": 163,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "version": "bot_v7100-2 07.41.52.py",
+      "lines": 9013,
+      "functions": 192,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "version": "bot_v7100.py",
+      "lines": 9089,
+      "functions": 193,
+      "features": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "version": "live_bot.py",
+      "lines": 216,
+      "functions": 7,
+      "features": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "title": "Startup & recovery",
+      "name": "run",
+      "description": "Restores positions, cooldowns, score history, observation state and market context. Starts four background threads, then runs the slow loop on the main thread. Waits for the first macro update with a bounded timeout.",
+      "start": 8929,
+      "end": 9081,
+      "calls": [
+        "build_whitelist",
+        "check_fear_greed_protection",
+        "connect",
+        "get_portfolio_value",
+        "get_session_name",
+        "init_scalp_study_log",
+        "init_time_watch_log",
+        "init_trade_log",
+        "load_breadth_state",
+        "load_cooldowns",
+        "load_greylist_positions",
+        "load_last_buy_by_symbol",
+        "load_observation_state",
+        "load_positions",
+        "load_score_history",
+        "load_wl_gl_state",
+        "save_greylist_positions",
+        "save_positions",
+        "send_telegram",
+        "slow_loop",
+        "utc_now"
+      ]
+    },
+    {
+      "title": "Market context",
+      "name": "macro_loop",
+      "description": "Refreshes market context and eligible instrument lists. Provides shared context consumed by candidate selection and position management.",
+      "start": 5825,
+      "end": 5925,
+      "calls": [
+        "add_indicators_15m",
+        "add_indicators_4h",
+        "get_candles",
+        "refresh_greylist_if_needed",
+        "refresh_whitelist_if_needed",
+        "update_breadth_history",
+        "utc_now"
+      ]
+    },
+    {
+      "title": "Candidate pipeline",
+      "name": "slow_loop",
+      "description": "Selects closed-candle data, evaluates candidates, applies entry controls and revalidates shortlisted candidates before calling the execution adapter.",
+      "start": 6950,
+      "end": 7732,
+      "calls": [
+        "_age_hours",
+        "_get_btc_drop_pct",
+        "_replace_low_score_pairs",
+        "_revalidate_candidate",
+        "_scan_greylist",
+        "add_indicators_15m",
+        "add_indicators_5m",
+        "check_fear_greed_protection",
+        "check_greylist_temporal_sl",
+        "check_portfolio_drawdown_protection",
+        "check_temporal_sl",
+        "compute_score_v703",
+        "execute_buy",
+        "execute_sell",
+        "get_balance",
+        "get_candles",
+        "get_closed_5m_snapshot",
+        "get_effective_max_positions",
+        "get_effective_slot_limit",
+        "get_next_staircase_level",
+        "get_portfolio_value",
+        "get_price",
+        "get_regime_profile",
+        "get_session_name",
+        "get_ticker_24h",
+        "is_buy_authorized",
+        "is_candle_extended",
+        "is_corr_trio_blocked",
+        "is_in_cooldown",
+        "regime_rejects_candidate",
+        "save_score_history",
+        "seconds_until_next_5m_scan",
+        "sync_manual_sells",
+        "tg_portfolio_report",
+        "tg_time_watch_hourly_report",
+        "to_ch",
+        "update_breadth_improving_counter",
+        "update_portfolio_ref",
+        "update_position_weakness",
+        "utc_now",
+        "wl_noscore_validate_entry",
+        "wl_pause_active",
+        "wl_red_block_active",
+        "wl_total_deployed_pct",
+        "wl_update_red_cascade_block",
+        "wl_validate_entry"
+      ]
+    },
+    {
+      "title": "Candidate revalidation",
+      "name": "_revalidate_candidate",
+      "description": "Fetches fresh data and repeats eligibility checks. A selected candidate is not treated as permanently valid.",
+      "start": 6776,
+      "end": 6947,
+      "calls": [
+        "add_indicators_15m",
+        "add_indicators_5m",
+        "compute_score_v703",
+        "get_candles",
+        "get_closed_5m_snapshot",
+        "get_ticker_24h",
+        "is_candle_extended",
+        "is_corr_trio_blocked",
+        "is_in_cooldown",
+        "regime_rejects_candidate"
+      ]
+    },
+    {
+      "title": "Fast position monitoring",
+      "name": "fast_loop",
+      "description": "Monitors open positions independently of the slow scan. Evaluates protective exits, updates observations and persists position changes.",
+      "start": 6602,
+      "end": 6769,
+      "calls": [
+        "check_preclose_22h",
+        "compute_staircase_stop",
+        "execute_sell",
+        "get_atr_sl_mult",
+        "get_price",
+        "manage_wl_position_v710",
+        "process_greylist_fast",
+        "save_positions",
+        "send_telegram",
+        "sl_is_protected",
+        "try_immediate_hard_sl",
+        "update_observation_modules"
+      ]
+    },
+    {
+      "title": "Execution adapter",
+      "name": "execute_buy",
+      "description": "Checks balances and exchange order filters, rounds quantities, submits the request, interprets fills, updates state and records the event. Live order code is deliberately excluded from the preview.",
+      "start": 5179,
+      "end": 5568,
+      "calls": [
+        "_order_average_price",
+        "compute_score_effectif_v709",
+        "compute_shadow_decisions",
+        "format_shadow_log",
+        "get_atr_sl_mult",
+        "get_balance",
+        "get_effective_max_positions",
+        "get_order_filters",
+        "get_portfolio_value",
+        "get_price",
+        "get_regime_profile",
+        "get_session_name",
+        "log_trade",
+        "mark_pair_bought",
+        "now_ch",
+        "round_step",
+        "save_observation_state",
+        "save_positions",
+        "send_telegram",
+        "utc_now"
+      ]
+    },
+    {
+      "title": "Exit & reconciliation",
+      "name": "execute_sell",
+      "description": "Submits an exit, updates position books, records cooldowns and finalises observations. Actual broker behaviour and partial-failure recovery have not been integration-tested in this review.",
+      "start": 5575,
+      "end": 5817,
+      "calls": [
+        "_order_average_price",
+        "finalize_time_watch_on_exit",
+        "get_balance",
+        "get_order_filters",
+        "get_price",
+        "gl_register_close",
+        "log_trade",
+        "round_step",
+        "save_greylist_positions",
+        "save_positions",
+        "send_telegram",
+        "set_cooldown_max",
+        "utc_now",
+        "wl_register_loss"
+      ]
+    },
+    {
+      "title": "Observation worker",
+      "name": "observation_loop",
+      "description": "Tracks observations separately, including post-exit samples. Calls sampling and finalisation helpers; does not directly call the buy or sell functions.",
+      "start": 6554,
+      "end": 6592,
+      "calls": [
+        "finalize_scalp_study",
+        "update_scalp_study_sample"
+      ]
+    },
+    {
+      "title": "Telegram control",
+      "name": "telegram_listener",
+      "description": "Receives operator commands and dispatches handlers. The separate Telegram portfolio project presents this interface in detail.",
+      "start": 8552,
+      "end": 8634,
+      "calls": [
+        "send_telegram",
+        "tg_cmd_block",
+        "tg_cmd_config",
+        "tg_cmd_help",
+        "tg_cmd_pause",
+        "tg_cmd_perf",
+        "tg_cmd_positions",
+        "tg_cmd_regime",
+        "tg_cmd_resume",
+        "tg_cmd_sell",
+        "tg_cmd_set",
+        "tg_cmd_sl",
+        "tg_cmd_status",
+        "tg_cmd_sync",
+        "tg_cmd_unblock",
+        "tg_cmd_weakness",
+        "tg_cmd_whitelist"
+      ]
+    },
+    {
+      "title": "Atomic persistence",
+      "name": "_atomic_write_json",
+      "description": "Writes JSON to a temporary file, flushes it, calls fsync and then replaces the destination. This reduces exposure to partially written files; it does not prove whole-system crash recovery.",
+      "start": 2533,
+      "end": 2550,
+      "calls": []
+    }
+  ]
+}

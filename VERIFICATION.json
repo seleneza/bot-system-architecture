@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "initial write/read",
+    "replacement",
+    "failure preserves previous file",
+    "temporary file cleanup"
+  ],
+  "privacy": "No private source files, paths, identity markers or credential patterns in preview files. Only allowlisted excerpt copied.",
+  "scope": "Isolated helper tests only; original bot never imported or run."
+}
